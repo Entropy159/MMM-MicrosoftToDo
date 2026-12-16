@@ -69,7 +69,9 @@ module.exports = NodeHelper.create({
 
     var getListUrl = "https://to-do.entropy159.dev/api/tasks";
     const request = {
-      "x-api-key": config.apiKey
+      headers: {
+        "x-api-key": config.apiKey
+      }
     };
     fetch(getListUrl, request)
       .then(self.checkFetchStatus)
