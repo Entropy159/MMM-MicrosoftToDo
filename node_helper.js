@@ -87,7 +87,7 @@ module.exports = NodeHelper.create({
             task.overdue = true;
           }
         });
-        data = data.filter(task => !task.dueDate || dayjs(task.dueDate).isSameOrBefore(dayjs()));
+        data = data.filter(task => !task.dueDate || dayjs(task.dueDate).isSameOrBefore(dayjs(), 'day'));
         self.sendSocketNotification(`DATA_FETCHED_${config.id}`, data);
       })
       .catch((error) => {
