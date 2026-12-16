@@ -4,7 +4,7 @@ global Module, Log
 */
 Module.register("MMM-MicrosoftToDo", {
   defaults: {
-    user: "",
+    apiKey: "",
     hideIfEmpty: false,
     showCheckbox: true,
     maxWidth: 450,
