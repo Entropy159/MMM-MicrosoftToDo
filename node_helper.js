@@ -33,17 +33,18 @@ module.exports = NodeHelper.create({
     // copy context to be available inside callbacks
     const self = this;
 
-    var patchUrl = `https://todo.entropy159.workers.dev/api/simple/?user=${config.user}`;
+    var patchUrl = "https://to-do.entropy159.dev/api/tasks";
 
     const updateBody = {
-      taskName: taskId
+      taskID: taskId
     };
 
     const request = {
       method: "PATCH",
       body: JSON.stringify(updateBody),
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "x-api-key": config.apiKey
       }
     };
 
@@ -66,8 +67,12 @@ module.exports = NodeHelper.create({
   fetchList: function (config) {
     const self = this;
 
-    var getListUrl = `https://todo.entropy159.workers.dev/api/simple/?user=${config.user}&date=${dayjs.tz.guess()}`;
-    fetch(getListUrl)
+    var getListUrl = "https://to-do.entropy159.dev/api/tasks";
+    const timezone = dayjs.tz.guess();
+    const request = {
+      "x-api-key": config.apiKey
+    };
+    fetch(getListUrl, request)
       .then(self.checkFetchStatus)
       .then((response) => response.json())
       .then(self.checkBodyError)
