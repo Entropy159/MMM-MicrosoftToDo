@@ -68,7 +68,6 @@ module.exports = NodeHelper.create({
     const self = this;
 
     var getListUrl = "https://to-do.entropy159.dev/api/tasks";
-    const timezone = dayjs.tz.guess();
     const request = {
       "x-api-key": config.apiKey
     };
@@ -86,7 +85,7 @@ module.exports = NodeHelper.create({
             task.overdue = true;
           }
         });
-        self.sendSocketNotification(`DATA_FETCHED_${config.id}`, data);
+        self.sendSocketNotification(`DATA_FETCHED_${config.id}`, data.filter(task => !task.dueDate || dayjs(task.dueDate).isSameOrBefore(dayjs()));
       })
       .catch((error) => {
         Log.error(`[MMM-MicrosoftToDo]: fetchList ${getListUrl}`);
