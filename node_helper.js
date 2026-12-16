@@ -85,7 +85,8 @@ module.exports = NodeHelper.create({
             task.overdue = true;
           }
         });
-        self.sendSocketNotification(`DATA_FETCHED_${config.id}`, data.filter(task => !task.dueDate || dayjs(task.dueDate).isSameOrBefore(dayjs()));
+        data = data.filter(task => !task.dueDate || dayjs(task.dueDate).isSameOrBefore(dayjs()));
+        self.sendSocketNotification(`DATA_FETCHED_${config.id}`, data);
       })
       .catch((error) => {
         Log.error(`[MMM-MicrosoftToDo]: fetchList ${getListUrl}`);
